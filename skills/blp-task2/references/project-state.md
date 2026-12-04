@@ -54,3 +54,7 @@ The last locally prepared development-format archive was `submissions/Gemma-3-4B
 ## Current research priority
 
 The safest next comparison is controlled multilingual generator training with balanced language exposure, answer-preserving truncation, adaptive natural answer length, early stopping, and full-dev BERTScore checkpoint selection. Only add retrieval, contrastive learning, or mixture-of-experts routing after a clean generator baseline, and keep such additions only when their per-language dev gains justify the complexity.
+
+## MoE-LoRA HPC screen
+
+The routed-expert implementation and HPC protocol are in `MOE_EXPERIMENT_PLAN.md`. It uses a frozen Qwen2.5-1.5B base, a shared LoRA path, four unlabeled LoRA experts, and learned top-2 token routing. Screen it against the existing Qwen LoRA result before scaling to Gemma. Embedding LoRA is a separate gated ablation, not part of the initial routing run.

@@ -2,6 +2,8 @@
 
 Our system for the [BLP-2027 shared task](https://multilingual-qa.github.io). The research plan is in [RESEARCH_PLAN.md](RESEARCH_PLAN.md), and repository-aware AI agents can use the [`blp-task2` skill](skills/blp-task2/SKILL.md).
 
+The four-expert MoE-LoRA HPC experiment is documented in [MOE_EXPERIMENT_PLAN.md](MOE_EXPERIMENT_PLAN.md).
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/) and git. PyTorch is installed from the CUDA 12.8 index, which is required for RTX 50-series GPUs.
@@ -20,6 +22,7 @@ uv run pytest
 official/          upstream repo: data, scorer, format checker (do not edit)
 src/blp27/         our package
 scripts/           command-line entry points
+scripts/*.slurm    HPC training launchers
 tests/             data sanity tests
 skills/            reusable agent workflows and project state
 ```
